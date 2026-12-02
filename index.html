@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/s6801012610413-commits/Our_team@main/style.css">
+</head>
+<body>
+    <h1 id="name"></h1>
+    <p id="hobby"></p>
+
+    <p id="movie-title"></p>
+    <a id="movie-link">Transformers 4 trailer</a>
+
+    <p id="music-title"></p>
+    <a id="music-link">SLOW DANCING IN THE DARK</a>
+
+    <script>
+        // ดึงข้อมูลจาก info.xml แล้วใส่ลงใน HTML
+        fetch("info.xml")
+            .then(function (res) {
+                if (!res.ok) throw new Error("โหลด info.xml ไม่ได้");
+                return res.text();
+            })
+            .then(function (text) {
+                var xml = new DOMParser().parseFromString(text, "application/xml");
+                var get = function (path) {
+                    var el = xml.querySelector(path);
+                    return el ? el.textContent.trim() : "";
+                };
+
+                document.getElementById("name").textContent = get("name");
+                document.getElementById("hobby").textContent = get("hobby");
+
+                document.getElementById("movie-title").textContent = get("movie > title");
+                document.getElementById("movie-link").href = get("movie > link");
+
+                document.getElementById("music-title").textContent = get("music > title");
+                document.getElementById("music-link").href = get("music > link");
+            })
+            .catch(function (err) {
+                document.getElementById("name").textContent = "Error";
+                document.getElementById("hobby").textContent = err.message;
+            });
+    </script>
+</body>
+</html>

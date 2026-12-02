@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<introduction>
+    <name>Kunakorn Charoensuk</name>
+    <hobby>My hobby is playing video games</hobby>
+    <movie>
+        <title>My favorite movie is Transformers 4</title>
+        <link>https://www.youtube.com/watch?v=T9bQCAWahLk&t=3s/</link>
+    </movie>
+    <music>
+        <title>My favourite song is SLOW DANCING IN THE DARK</title>
+        <link>https://www.youtube.com/watch?v=K3Qzzggn--s&list=RDK3Qzzggn--s&start_radio=1</link>
+    </music>
+</introduction>
