@@ -4,14 +4,15 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/s6801012610413-commits/Our_team@main/style.css">
 </head>
 <body>
-    <h1 id="name"></h1>
+    <h1 id="name">Suppanut Posiri</h1>
     <p id="hobby"></p>
 
     <p id="movie-title"></p>
-    <a id="movie-link">Transformers 4 trailer</a>
+    <a id="movie-link" href="https://youtu.be/T9bQCAWahLk?si=RhCU1UuPLlm1ew-A">Transformers 4 trailer</a>
 
     <p id="music-title"></p>
-    <a id="music-link">SLOW DANCING IN THE DARK</a>
+    <a id="music-link" href="https://youtu.be/K3Qzzggn--s?si=7WlMlNAHGC7b-MY0">SLOW DANCING IN THE DARK</a>
+    <p id="load-error" role="status" hidden></p>
 
     <script>
         // ดึงข้อมูลจาก info.xml แล้วใส่ลงใน HTML
@@ -37,11 +38,11 @@
                 document.getElementById("music-link").href = get("music > link");
             })
             .catch(function (err) {
-                document.getElementById("name").textContent = "Error";
-                document.getElementById("hobby").textContent = err.message;
+                var error = document.getElementById("load-error");
+                error.textContent = err.message;
+                error.hidden = false;
             });
     </script>
-
     <p><a href="https://s6801012610413-commits.github.io/Our_team/">Back</a></p>
 </body>
 </html>
